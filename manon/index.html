@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Een gedicht voor Manon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--rood:#8e1b1b;--rood2:#a82626;--goud:#e0b25a;--papier:#fbf4e4;--inkt:#2b1d14;--zacht:#efe2c4}
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;font-family:Lora,Georgia,serif;color:var(--inkt);background:#6b1515 radial-gradient(ellipse at top,#a32020 0%,#6b1515 55%,#3d0b0b 100%) fixed;display:flex;justify-content:center;padding:22px 14px 60px}
+main{width:100%;max-width:560px}
+header{text-align:center;color:#fbefd5;margin:4px 0 18px}
+.mijter{width:54px;height:54px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(28px,7vw,40px);margin:6px 0 4px;line-height:1.1}
+header p{margin:0;opacity:.85;font-style:italic}
+.kaart{background:var(--papier);border-radius:18px;padding:22px 18px 24px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(224,178,90,.6)}
+.intro{margin:0 0 16px;line-height:1.55}
+.intro strong{color:var(--rood)}
+.knop{font:600 16px Lora,Georgia,serif;background:var(--rood);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.knop:hover{background:var(--rood2)}
+.knop.licht{background:var(--zacht);color:var(--inkt)}
+.knop:disabled{opacity:.5;cursor:default}
+.rij{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.melding{min-height:1.5em;text-align:center;margin:12px 0 0;font-style:italic;color:var(--rood)}
+.slot{margin-top:18px;padding-top:16px;border-top:1px dashed #d9c49a}
+.slot label{display:block;text-align:center;font-weight:600;margin-bottom:8px}
+.slot input{font:700 20px Fraunces,Georgia,serif;letter-spacing:3px;text-transform:uppercase;text-align:center;padding:10px 12px;border:2px solid #d9c49a;border-radius:12px;width:min(100%,260px);background:#fff;color:var(--inkt)}
+.slot input:focus{outline:none;border-color:var(--goud)}
+.schud{animation:schud .4s}
+@keyframes schud{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* gedicht */
+#gedicht{display:none}
+#gedicht h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,6.5vw,34px);color:var(--rood);text-align:center;margin:0 0 18px}
+.strofe{margin:0 0 18px}
+.regel{display:block;padding-left:1.1em;text-indent:-1.1em;font-size:clamp(17px,4.3vw,19px);line-height:1.6;opacity:0;transform:translateY(6px);animation:in .6s ease forwards}
+.ondertekening{text-align:right;font-style:italic;margin:6px 0 0;color:var(--rood)}
+@keyframes in{to{opacity:1;transform:none}}
+.groter .regel{font-size:clamp(21px,5.4vw,24px)}
+.voorlees{display:flex;justify-content:center;margin-top:10px}
+.pepernoot{position:fixed;top:-20px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c98a4b,#8a5426);pointer-events:none;animation:val linear forwards;z-index:5}
+@keyframes val{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.regel{animation:none;opacity:1;transform:none}.pepernoot{display:none}}
+
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;margin:0 auto 14px;max-width:440px}
+.cel{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(15px,4.4vw,20px);background:#fff;border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
+.cel.gevonden{background:#c98a8a;color:#fff}
+.cel.sel{background:var(--goud);color:var(--inkt)}
+.cel.over{background:var(--goud);color:#3d0b0b;box-shadow:inset 0 0 0 2px #fff}
+.cel.hint{animation:knipper .5s ease 4 alternate}
+@keyframes knipper{to{background:var(--goud)}}
+.woorden{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin:0 0 14px;padding:0;list-style:none}
+.woorden li{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--zacht)}
+.woorden li.af{text-decoration:line-through;opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<header><svg class="mijter" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C20 14 14 26 14 40v18h36V40C50 26 44 14 32 4z" fill="#c62828" stroke="#e0b25a" stroke-width="3"/><path d="M32 17v26M23 27h18" stroke="#e0b25a" stroke-width="4" stroke-linecap="round"/><rect x="14" y="50" width="36" height="8" fill="#e0b25a"/></svg><h1>Een gedicht voor Manon</h1><p>van Sinterklaas en Piet · pakjesavond 2026</p></header>
+<section class="kaart">
+<div id="puzzel">
+<p class="intro">Lieve Manon, Piet heeft je gedicht op slot gezet. Om het te openen zoek je eerst <strong>alle woorden</strong> uit je jaar. Ze staan van links naar rechts, van boven naar beneden of schuin.</p>
+<p class="intro">Tik op de eerste en de laatste letter van een woord, of sleep eroverheen. Zijn alle woorden gevonden, dan vormen de <strong>letters die overblijven</strong> het wachtwoord. Lees ze van links naar rechts, rij voor rij.</p>
+<div class="grid" id="grid"></div>
+<ul class="woorden" id="woorden"></ul>
+<div class="rij"><button class="knop licht" id="hint">Hint</button></div>
+<p class="melding" id="melding"></p>
+<div class="slot" id="slot">
+  <label for="ww">Het wachtwoord (11 letters)</label>
+  <div class="rij"><input id="ww" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button class="knop" id="open">Open</button></div>
+</div></div>
+<div id="gedicht" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const SLOT = {"salt":"gnV1SQ8RPCoYOgMBz/33Jg==","iv":"XkxeYsYDQ9jhdG8O","ct":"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","iter":150000};
+const OPSLAG = "sint2026-manon";
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function ontsleutel(w){
+  const enc = new TextEncoder();
+  const basis = await crypto.subtle.importKey('raw', enc.encode(w), 'PBKDF2', false, ['deriveKey']);
+  const sleutel = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(SLOT.salt), iterations:SLOT.iter, hash:'SHA-256'}, basis, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(SLOT.iv)}, sleutel, b64(SLOT.ct));
+  return new TextDecoder().decode(pt);
+}
+const normaal = s => s.toUpperCase().replace(/[^A-Z]/g, '');
+async function probeer(w){
+  try { const html = await ontsleutel(normaal(w)); toonGedicht(html); try{localStorage.setItem(OPSLAG, normaal(w));}catch(e){} return true; }
+  catch(e){ return false; }
+}
+function toonGedicht(html){
+  document.getElementById('puzzel').style.display = 'none';
+  const g = document.getElementById('gedicht');
+  g.innerHTML = html + '<div class="voorlees"><button class="knop licht" id="groter">Grotere letters (voorlezen)</button></div>';
+  g.style.display = 'block';
+  g.querySelectorAll('.regel').forEach((el, i) => el.style.animationDelay = (0.3 + i * 0.11) + 's');
+  document.getElementById('groter').onclick = () => { g.classList.toggle('groter'); };
+  window.scrollTo({top:0, behavior:'smooth'});
+  for (let i = 0; i < 36; i++) {
+    const p = document.createElement('div'); p.className = 'pepernoot';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    p.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(p); setTimeout(() => p.remove(), 7000);
+  }
+}
+function schud(el){ el.classList.remove('schud'); void el.offsetWidth; el.classList.add('schud'); }
+(async () => { try { const w = localStorage.getItem(OPSLAG); if (w) await probeer(w); } catch(e){} })();
+
+
+const RIJEN = ["HMSTREAMHZ","EEPPAETKEU","IRJEKRHELU","DGDPOMRSIR","EEOEREITKT","PLCRFLLAOJ","ILHNBOLNPE","EATOAAETTS","TNEOLVREEO","NDRTDADERD"];
+const WOORDEN = ["DADER","DOCHTER","ERMELO","HEIDE","HELIKOPTER","KORFBAL","MERGELLAND","PEPERNOOT","PIET","STREAM","TANTE","THRILLER","ZUURTJES"];
+const STARTS = {"DOCHTER":[3,2],"KORFBAL":[2,4],"ERMELO":[1,5],"HEIDE":[0,0],"MERGELLAND":[0,1],"ZUURTJES":[0,9],"STREAM":[0,2],"THRILLER":[1,6],"HELIKOPTER":[0,8],"TANTE":[4,7],"PEPERNOOT":[1,3],"PIET":[5,0],"DADER":[9,4]};
+const N = RIJEN.length;
+const grid = document.getElementById('grid'), lijst = document.getElementById('woorden'), melding = document.getElementById('melding');
+const cellen = [];
+for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+  const d = document.createElement('div'); d.className = 'cel'; d.textContent = RIJEN[r][c]; d.dataset.r = r; d.dataset.c = c;
+  grid.appendChild(d); cellen.push(d);
+}
+const cel = (r, c) => cellen[r * N + c];
+const woordLi = {};
+WOORDEN.forEach(w => { const li = document.createElement('li'); li.textContent = w[0] + w.slice(1).toLowerCase(); lijst.appendChild(li); woordLi[w] = li; });
+const gevonden = new Set(), gevondenCellen = new Set();
+function lijn(a, b){
+  const dr = b[0] - a[0], dc = b[1] - a[1];
+  if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return null;
+  const n = Math.max(Math.abs(dr), Math.abs(dc)), sr = Math.sign(dr), sc = Math.sign(dc), uit = [];
+  for (let i = 0; i <= n; i++) uit.push([a[0] + sr * i, a[1] + sc * i]);
+  return uit;
+}
+function toonSel(lst){ cellen.forEach(c => c.classList.remove('sel')); (lst || []).forEach(([r, c]) => cel(r, c).classList.add('sel')); }
+function beoordeel(a, b){
+  const l = lijn(a, b); toonSel(null);
+  if (!l || l.length < 2) return;
+  const s = l.map(([r, c]) => RIJEN[r][c]).join(''), rev = [...s].reverse().join('');
+  const w = WOORDEN.find(x => !gevonden.has(x) && (x === s || x === rev));
+  if (!w) { melding.textContent = 'Dat is geen woord uit de lijst.'; return; }
+  gevonden.add(w); woordLi[w].classList.add('af');
+  l.forEach(([r, c]) => { gevondenCellen.add(r * N + c); cel(r, c).classList.add('gevonden'); });
+  if (gevonden.size === WOORDEN.length) {
+    cellen.forEach((c, i) => { if (!gevondenCellen.has(i)) c.classList.add('over'); });
+    melding.textContent = 'Alle woorden gevonden! De gouden letters vormen het wachtwoord.';
+    document.getElementById('hint').disabled = true;
+    document.getElementById('ww').focus({preventScroll:true});
+    document.getElementById('slot').scrollIntoView({behavior:'smooth', block:'center'});
+  } else {
+    melding.textContent = 'Gevonden: ' + w[0] + w.slice(1).toLowerCase() + '! Nog ' + (WOORDEN.length - gevonden.size) + ' te gaan.';
+  }
+}
+let start = null, huidig = null, wacht = null, bewogen = false, actief = false;
+const posVan = el => { const c = el && el.closest && el.closest('.cel'); return c ? [+c.dataset.r, +c.dataset.c] : null; };
+const zelfde = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
+grid.addEventListener('pointerdown', e => {
+  const p = posVan(e.target); if (!p) return;
+  e.preventDefault(); actief = true; start = p; huidig = p; bewogen = false;
+  try { grid.setPointerCapture(e.pointerId); } catch(_){}
+  toonSel(wacht && !zelfde(wacht, p) ? (lijn(wacht, p) || [p]) : [p]);
+});
+grid.addEventListener('pointermove', e => {
+  if (!actief) return;
+  const p = posVan(document.elementFromPoint(e.clientX, e.clientY));
+  if (!p || zelfde(p, huidig)) return;
+  huidig = p; if (!zelfde(p, start)) bewogen = true;
+  toonSel(lijn(start, p) || [start]);
+});
+grid.addEventListener('pointerup', () => {
+  if (!actief) return; actief = false;
+  if (bewogen) { wacht = null; beoordeel(start, huidig); return; }
+  if (wacht && !zelfde(wacht, start)) { const a = wacht; wacht = null; beoordeel(a, start); }
+  else if (wacht) { wacht = null; toonSel(null); }
+  else { wacht = start; toonSel([start]); melding.textContent = 'Tik nu op de laatste letter van het woord.'; }
+});
+grid.addEventListener('pointercancel', () => { actief = false; toonSel(null); });
+document.getElementById('hint').onclick = () => {
+  const open = WOORDEN.filter(w => !gevonden.has(w)); if (!open.length) return;
+  const w = open[Math.floor(Math.random() * open.length)], [r, c] = STARTS[w], el = cel(r, c);
+  el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint');
+  melding.textContent = 'Kijk eens naar de knipperende letter: daar begint ' + w[0] + w.slice(1).toLowerCase() + '.';
+};
+const ww = document.getElementById('ww'), knop = document.getElementById('open');
+async function openen(){
+  if (!ww.value.trim()) return;
+  knop.disabled = true;
+  const ok = await probeer(ww.value);
+  knop.disabled = false;
+  if (!ok) { schud(ww); melding.textContent = gevonden.size === WOORDEN.length ? 'Dat is het nog niet. Lees de gouden letters van links naar rechts, rij voor rij.' : 'Dat is het nog niet. Zoek eerst alle woorden: de letters die overblijven vormen het wachtwoord.'; }
+}
+knop.onclick = openen; ww.addEventListener('keydown', e => { if (e.key === 'Enter') openen(); });
+
+</script>
+</body>
+</html>
