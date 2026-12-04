@@ -32,7 +32,8 @@ header p{margin:0;opacity:.85;font-style:italic}
 .ondertekening{text-align:right;font-style:italic;margin:6px 0 0;color:var(--rood)}
 @keyframes in{to{opacity:1;transform:none}}
 .groter .regel{font-size:clamp(21px,5.4vw,24px)}
-.voorlees{display:flex;justify-content:center;margin-top:10px}
+.voorlees{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.regel.leest{background:rgba(224,178,90,.35);border-radius:6px;transition:background .2s}
 .draaitip{display:none;font-size:13px;font-style:italic;text-align:center;color:#7a5a3a;margin:-8px 0 16px}
 @media (max-width:520px){body{padding-left:8px;padding-right:8px}.kaart{padding-left:14px;padding-right:14px}}
 @media (max-width:520px) and (orientation:portrait){.draaitip{display:block}}

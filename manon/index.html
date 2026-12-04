@@ -39,7 +39,8 @@ header p{margin:0;opacity:.85;font-style:italic}
 .ondertekening{text-align:right;font-style:italic;margin:6px 0 0;color:var(--rood)}
 @keyframes in{to{opacity:1;transform:none}}
 .groter .regel{font-size:clamp(21px,5.4vw,24px)}
-.voorlees{display:flex;justify-content:center;margin-top:10px}
+.voorlees{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.regel.leest{background:rgba(224,178,90,.35);border-radius:6px;transition:background .2s}
 .draaitip{display:none;font-size:13px;font-style:italic;text-align:center;color:#7a5a3a;margin:-8px 0 16px}
 @media (max-width:520px){body{padding-left:8px;padding-right:8px}.kaart{padding-left:14px;padding-right:14px}}
 @media (max-width:520px) and (orientation:portrait){.draaitip{display:block}}
@@ -78,7 +79,7 @@ header p{margin:0;opacity:.85;font-style:italic}
 </section>
 </main>
 <script>
-const SLOT = {"salt":"aoc/Q1RvaFhw0JnRjbGWSA==","iv":"AD5YyQI3+cYqISTR","ct":"A0PPA7qfDwZ6B2wjJnfvRg8Dv6FynhOzezlp2ieTK177rLC5ttrMAvmgPL4ddswuLsIt1yhSkQKYiFKarPm9ypD2+0HLpbPaYrpaJvjXJmmJeH7miytQhoWKar0nZk+/303mLKv3I+MP39Gs54niYk0r+n8p+xfaOTfXUssYyycoGwS66YYznvsPGOTt10b8g1hzB7LZDWMTAQrd21I0m4FwQ5+batWq/12uw3jG3TIXf4AE0uG9q9pr7SPn3Yihh6AYfdPOt2HYg//weybr+JNb5lnxdZIHb/SENbVJoL7ubivhUDpfNTxo7NYusFu2RcpiupH+Xbmhh66pevh1HX1Z3cgt0IMi6qUv4Wrtjqp2SzKFH1N6/0kIZrrJyPmyu4Fi0IhYvK3zpS3fq5w4ULZFyBr8H+PNplQhw/BdsWFbO3dapJAZyF746KYkf9QaCyPstGL3RrYGT31ds1CZ7j5BQbZe1mcGsmG6Z3Kzxaft3WAow4yXoTqHDCqVSRPeoMJw156RQh5Km18wqLKKOKumh6CCVkRVdGR7T6lDaJemGhwQB5khJgkRzjxqH1vUAXnytzSv0QG8JlMIAtgOkCHxA1fPyrVHNDGrpxgwaem1AiDbTYOxcC/J8ad9xLQz1sCB2p0sckNMrQJA3Z33erzCaKJSurz7d6Q3CXLspknaAXBK9rK0Ezmdb+LTnN2tqCG2QGDTJL+M69DtSiiXuUrRYOFw+I/O5U2392v1ri3wlxeSU7dnnoFwxr+PpI9yIwPWpEi228y40VxQo8x+08ICOZLZexROTax/rabrK8OnjVeNYNrUBQSkNtjAnw/qqsji29xNTkNUfUN3H6W8/QZW4JJZU2Tq+bg6ka8BcCyalfkO0Jm8z/B+wuxRcjXPK45EKsDNiNCony+Rk54rEbTNJ3g3zS10LRiOGUMHT+/QSc8/ly0PEbz4aFWQUTcLuPVmb9/iV+dM4ALelmIGyMDet6Lgeo0e9E6Wx9kniCe8K8pRgheemLcguLRuSXIEVnKt0PUAGUaY5UHfoHDFX3rHSyoiMOGflaHMaJ2psiBWehjKuy1WU9wX/XScR9sZOZvOjzGUZgizVfoMZzLaX+5foXI1QG+N8A/f8Z6hnptWKTRziL8zCPkMxz8BF8yTgHo3m9mru8q3Q9PKUWfz+CBdZrLWgSFcbBX72rvbiLSQhOU0FTn97CJ4DZRE6CX0/wNCNW4pQfzqxyx888atrDT8M5qb+eVqsD/rXclpNJSPNNc00KvSB9NgFf5mgEJYGG8iT+nla1tQpP8iLLz8+AaGatnkOJ+zdCu2z/nfEMaWSFRM2nD7YlyQI/xEIylbtwgpQc5T42rylZXWHLEAKtcjb8DGi493uFngrbYznAxIWenhQDs7fdG5O5fNuFzaqKic4yWIPrfSLNz+nfXQP4otZQcJ0Llm+Tgfqw/OMdDV3ZqSdGxfk+g48RHp7IOSh2uptmbFllJaWfM3vvZ1hzMOZNP50HQA2L3HFci78hwLpzt97x+j61BasyKOCC45DYkwBB9TIJ57WdPjEdOr8bzGDj5mfdiSCDL4dqXE9skWmB3W21spli6ogAGzzYom1MTxc4aXOhaDfEdxf4q5Q4o0fjb/mlCn3NCyxLaT84ejgDAItB8wHSn/PRYltcty1SA38VDtmSo0NGKIJTtAOdCobsh7eJKrBw5c41QhXRz5LVP0A+iGWsRmig/wrMFtaNChGKgYK4Z22TK5/YdKtMvBI0W/nSD5ULoeNnN4Vi7MQMKsnjMXMpONnTFXhY8JXopeADOOIaBA58GAoZtwAdkmRjoHiRmCQ4ujHopCzH0qQGOE6Nb8Wcd6pdQmo4qe1/gIF/BKCaE4Y4smtCo1ANXgnUmkTndHpxzFhuWM/TKWBUSnVHJB18BhL/Jh89D4KfSugQOZoNveLdgf1fCL3KHEf83IfFd761yjeKBFBFHS/6EtKXFmP6a54RJWXWj83GuF3BNg2BAB3yDFymwrr7A6dqiCZqjjrV0zeiZ/L6GFJza70Q5v+EKncjWHaFeCDHyRhiiE5OtqoCPzfUG7s5xTpr8XYIcILzkH4tEPS4M5jb3TVrTQPy/oeGVvS7aS5VP4vmzKK6PNkfJFoOAyAeyJamT097KkKlZWC3dv9Gv40/ChdNXGdE9Q/SZPg4tDMMbA+48cof/8+sGd34gjD72wKyGPfUJg4Gj4KDJyNkX18cZnCmTGa4GQEbvqGZzdtFno9rOgWY5NouO48lrsfLXd1zh3WHQ+4fSCVYzRtRRxptojWdOMyfRd+yj3XI2cl0ajv2uirLX4+4awZz9N+qT/DcK3Z0r/rupv7KqAY3M7gNgixgeAsS2TSupnfADFsVCABSVspg2t3Qmdq2e5TBs3w75hDWDtzuY30bIqdhc3SKk9G6aWOt1kp/+SSzS3/9f76BVd/aWvQA5Higjz2h8oe2y1GAC4R5ZaSMxG0epfvkgRxRwzemKeiDIa8qA7brMbTgJkh/txdjBSKhclZRrdS9WMdtBMs6/dP+kOr6lATTw3SV5VhUZrYVaX2660LGa7vKA6iw0Vv0jAePz4mc0NLw3j99JfdpEU7OW1pcIK2cObATg75qLBJHQTwDy5yZm/TGnF1oWyAvykNoGCiXbSgBZGIkcuEBwfMq4lR+EfEWlvtNkDt7B3UcaWfquunrVXKMfeB7Pu0dX+PRIyyLUrRiiVvfPMy7mnMzFTd/1+yRbynL1dQbHsDx8mgvib/uc8EP2FcJonJOgIErgC0ElgclkWiQAtH3bot8lkyrZrkWK5F5bb6buKy+hyFZFQAZE1M93lWq2SWPYlBF0kA6IZniKwbyKAkrEyURAPTYexKkmkhkNDlqr0CHsDx0JYyVuf2Q6GeDDE89R5dury+16Cgtypi8Cz237VocM2kUEDBj6ihziHZhrnpcWtx/O++7Es+lMimcxNsxYa2hsDp0HZES0P12dph1J24eF6ExubS5dvXxAZQ2aTHHg8BFPhoLVfJYmvy5KMhVV/VBS2BpL2feMeCvMDHDGDq7wL6z0jMK2/Bcp4oSa5BtL1FOPFgUUPsE++bm/T3xI3VABT3iKdbz1bqX57raon5MhVDYB6kqr8cSoQfPPGnNkuI/wgS0M+2L5J6toyHrJU","iter":150000};
+const SLOT = {"salt":"9N0OlXd/QeouMITE/NNzdw==","iv":"+o7R93aVVLmzyV8J","ct":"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","iter":150000};
 const OPSLAG = "sint2026-manon";
 
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -97,10 +98,11 @@ async function probeer(w){
 function toonGedicht(html){
   document.getElementById('puzzel').style.display = 'none';
   const g = document.getElementById('gedicht');
-  g.innerHTML = html.replace('</h2>', '</h2><p class="draaitip">Voorlezen van je telefoon? Draai hem een kwartslag, dan passen de regels beter.</p>') + '<div class="voorlees"><button class="knop licht" id="groter">Grotere letters (voorlezen)</button></div>';
+  g.innerHTML = html.replace('</h2>', '</h2><p class="draaitip">Voorlezen van je telefoon? Draai hem een kwartslag, dan passen de regels beter.</p>') + '<div class="voorlees">' + ('speechSynthesis' in window ? '<button class="knop" id="spreek">🔊 Laat de Sint voorlezen</button>' : '') + '<button class="knop licht" id="groter">Grotere letters</button></div>';
   g.style.display = 'block';
   g.querySelectorAll('.regel').forEach((el, i) => el.style.animationDelay = (0.3 + i * 0.11) + 's');
   document.getElementById('groter').onclick = () => { g.classList.toggle('groter'); };
+  const sk = document.getElementById('spreek'); if (sk) sk.onclick = () => voorlezen(g, sk);
   window.scrollTo({top:0, behavior:'smooth'});
   for (let i = 0; i < 36; i++) {
     const p = document.createElement('div'); p.className = 'pepernoot';
@@ -110,6 +112,52 @@ function toonGedicht(html){
     document.body.appendChild(p); setTimeout(() => p.remove(), 7000);
   }
 }
+function kiesStem(){
+  const stemmen = speechSynthesis.getVoices().filter(v => /^nl/i.test(v.lang));
+  const voorkeur = [/Maarten/i, /Xander/i, /Frank/i, /Google/i, /.*/];
+  for (const re of voorkeur) {
+    const v = stemmen.find(v => /nl.NL/i.test(v.lang) && re.test(v.name)) || stemmen.find(v => re.test(v.name));
+    if (v) return v;
+  }
+  return null;
+}
+if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+let leestVoor = false;
+function stopLezen(knop){
+  leestVoor = false; speechSynthesis.cancel();
+  document.querySelectorAll('.regel.leest').forEach(e => e.classList.remove('leest'));
+  if (knop) knop.textContent = '🔊 Laat de Sint voorlezen';
+}
+function uitspraak(t){ return t.replace(/’t\b/g, 'het').replace(/\bTOP\b/g, 'Top').replace(/[“”"]/g, ''); }
+function voorlezen(g, knop){
+  if (leestVoor) { stopLezen(knop); return; }
+  const rij = [];
+  const kop = g.querySelector('h2'); if (kop) rij.push({ el: null, t: kop.textContent, pauze: 700 });
+  g.querySelectorAll('.strofe').forEach(st => {
+    const rs = [...st.querySelectorAll('.regel')];
+    rs.forEach((r, i) => rij.push({ el: r, t: r.textContent, pauze: i === rs.length - 1 ? 900 : 250 }));
+  });
+  const ond = g.querySelector('.ondertekening'); if (ond) rij.push({ el: ond, t: ond.textContent, pauze: 0 });
+  speechSynthesis.cancel();
+  leestVoor = true; knop.textContent = '⏹ Stop met voorlezen';
+  const stem = kiesStem();
+  let i = 0;
+  const volgende = () => {
+    document.querySelectorAll('.regel.leest').forEach(e => e.classList.remove('leest'));
+    if (!leestVoor) return;
+    if (i >= rij.length) { stopLezen(knop); return; }
+    const item = rij[i++];
+    const u = new SpeechSynthesisUtterance(uitspraak(item.t));
+    u.lang = stem ? stem.lang : 'nl-NL'; if (stem) u.voice = stem;
+    u.rate = 0.9; u.pitch = 0.8;
+    if (item.el) { item.el.classList.add('leest'); item.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    u.onend = () => { if (leestVoor) setTimeout(volgende, item.pauze); };
+    u.onerror = () => { if (leestVoor) setTimeout(volgende, 100); };
+    speechSynthesis.speak(u);
+  };
+  volgende();
+}
+addEventListener('pagehide', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
 function schud(el){ el.classList.remove('schud'); void el.offsetWidth; el.classList.add('schud'); }
 (async () => { try { const w = localStorage.getItem(OPSLAG); if (w) await probeer(w); } catch(e){} })();
 
