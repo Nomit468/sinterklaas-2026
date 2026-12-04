@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Een gedicht voor Simone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--rood:#8e1b1b;--rood2:#a82626;--goud:#e0b25a;--papier:#fbf4e4;--inkt:#2b1d14;--zacht:#efe2c4}
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;font-family:Lora,Georgia,serif;color:var(--inkt);background:#6b1515 radial-gradient(ellipse at top,#a32020 0%,#6b1515 55%,#3d0b0b 100%) fixed;display:flex;justify-content:center;padding:22px 14px 60px}
+main{width:100%;max-width:560px}
+header{text-align:center;color:#fbefd5;margin:4px 0 18px}
+.mijter{width:54px;height:54px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(28px,7vw,40px);margin:6px 0 4px;line-height:1.1}
+header p{margin:0;opacity:.85;font-style:italic}
+.kaart{background:var(--papier);border-radius:18px;padding:22px 18px 24px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(224,178,90,.6)}
+.intro{margin:0 0 16px;line-height:1.55}
+.intro strong{color:var(--rood)}
+.knop{font:600 16px Lora,Georgia,serif;background:var(--rood);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.knop:hover{background:var(--rood2)}
+.knop.licht{background:var(--zacht);color:var(--inkt)}
+.knop:disabled{opacity:.5;cursor:default}
+.rij{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.melding{min-height:1.5em;text-align:center;margin:12px 0 0;font-style:italic;color:var(--rood)}
+.slot{margin-top:18px;padding-top:16px;border-top:1px dashed #d9c49a}
+.slot label{display:block;text-align:center;font-weight:600;margin-bottom:8px}
+.slot input{font:700 20px Fraunces,Georgia,serif;letter-spacing:3px;text-transform:uppercase;text-align:center;padding:10px 12px;border:2px solid #d9c49a;border-radius:12px;width:min(100%,260px);background:#fff;color:var(--inkt)}
+.slot input:focus{outline:none;border-color:var(--goud)}
+.schud{animation:schud .4s}
+@keyframes schud{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* gedicht */
+#gedicht{display:none}
+#gedicht h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,6.5vw,34px);color:var(--rood);text-align:center;margin:0 0 18px}
+.strofe{margin:0 0 18px}
+.regel{display:block;padding-left:1.1em;text-indent:-1.1em;font-size:clamp(14px,3.6vw,19px);line-height:1.6;opacity:0;transform:translateY(6px);animation:in .6s ease forwards}
+.ondertekening{text-align:right;font-style:italic;margin:6px 0 0;color:var(--rood)}
+@keyframes in{to{opacity:1;transform:none}}
+.groter .regel{font-size:clamp(21px,5.4vw,24px)}
+.voorlees{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.regel.leest{background:rgba(224,178,90,.35);border-radius:6px;transition:background .2s}
+.draaitip{display:none;font-size:13px;font-style:italic;text-align:center;color:#7a5a3a;margin:-8px 0 16px}
+@media (max-width:520px){body{padding-left:8px;padding-right:8px}.kaart{padding-left:14px;padding-right:14px}}
+@media (max-width:520px) and (orientation:portrait){.draaitip{display:block}}
+.pepernoot{position:fixed;top:-20px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c98a4b,#8a5426);pointer-events:none;animation:val linear forwards;z-index:5}
+@keyframes val{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.regel{animation:none;opacity:1;transform:none}.pepernoot{display:none}}
+
+.sleutel{display:flex;justify-content:center;gap:6px;margin:0 0 16px}
+.sleutel span{width:clamp(34px,10vw,44px);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font:700 clamp(18px,5.2vw,24px) Fraunces,Georgia,serif;border:2px dashed #cfb27a;border-radius:9px}
+.sleutel span.vol{border:2px solid var(--goud);background:var(--goud)}
+.stenen{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:440px;margin:0 auto}
+.steen{aspect-ratio:1;border:0;border-radius:40% 45% 38% 50%;background:radial-gradient(circle at 35% 30%,#b9aa94,#8a7a66 70%);box-shadow:0 3px 0 #5d5244;cursor:pointer;font-size:clamp(22px,7vw,32px);line-height:1;padding:0}
+.steen.leeg{background:#efe2c4;box-shadow:none;cursor:default}
+.steen.vos{background:var(--goud);box-shadow:0 0 0 2px var(--goud);cursor:default}
+</style>
+</head>
+<body>
+<main>
+<header><svg class="mijter" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C20 14 14 26 14 40v18h36V40C50 26 44 14 32 4z" fill="#c62828" stroke="#e0b25a" stroke-width="3"/><path d="M32 17v26M23 27h18" stroke="#e0b25a" stroke-width="4" stroke-linecap="round"/><rect x="14" y="50" width="36" height="8" fill="#e0b25a"/></svg><h1>Een gedicht voor Simone</h1><p>van Sinterklaas en Piet · pakjesavond 2026</p></header>
+<section class="kaart">
+<div id="puzzel">
+<p class="intro">Lieve Simone, op een vakantiefoto van Roma vond jij een verdwaalde vos tussen de rotsen. Piet heeft er <strong>zes vossen</strong> verstopt onder deze stenen. Tik op een steen om eronder te kijken. Elke vos die je vindt geeft een letter van de sleutel.</p>
+<div class="sleutel" id="sleutel"></div>
+<div class="stenen" id="stenen"></div>
+<p class="melding" id="melding"></p></div>
+<div id="gedicht" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const SLOT = {"salt":"mg3MZwda5msP9i2xfaz5Yw==","iv":"d9RAnUfLX12Ct3FZ","ct":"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","iter":150000};
+const OPSLAG = "sint2026-simone";
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function ontsleutel(w){
+  const enc = new TextEncoder();
+  const basis = await crypto.subtle.importKey('raw', enc.encode(w), 'PBKDF2', false, ['deriveKey']);
+  const sleutel = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(SLOT.salt), iterations:SLOT.iter, hash:'SHA-256'}, basis, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(SLOT.iv)}, sleutel, b64(SLOT.ct));
+  return new TextDecoder().decode(pt);
+}
+const normaal = s => s.toUpperCase().replace(/[^A-Z]/g, '');
+async function probeer(w){
+  try { const html = await ontsleutel(normaal(w)); toonGedicht(html); try{localStorage.setItem(OPSLAG, normaal(w));}catch(e){} return true; }
+  catch(e){ return false; }
+}
+function toonGedicht(html){
+  document.getElementById('puzzel').style.display = 'none';
+  const g = document.getElementById('gedicht');
+  g.innerHTML = html.replace('</h2>', '</h2><p class="draaitip">Voorlezen van je telefoon? Draai hem een kwartslag, dan passen de regels beter.</p>') + '<div class="voorlees">' + ('speechSynthesis' in window ? '<button class="knop" id="spreek">🔊 Laat de Sint voorlezen</button>' : '') + '<button class="knop licht" id="groter">Grotere letters</button></div><p class="draaitip" id="geluidtip" style="display:none;margin:10px 0 0">Hoor je niets? Zet het geluid van je telefoon aan, en op een iPhone de stille modus (schakelaartje opzij) uit.</p>';
+  g.style.display = 'block';
+  g.querySelectorAll('.regel').forEach((el, i) => el.style.animationDelay = (0.3 + i * 0.11) + 's');
+  document.getElementById('groter').onclick = () => { g.classList.toggle('groter'); };
+  const sk = document.getElementById('spreek'); if (sk) sk.onclick = () => voorlezen(g, sk);
+  window.scrollTo({top:0, behavior:'smooth'});
+  for (let i = 0; i < 36; i++) {
+    const p = document.createElement('div'); p.className = 'pepernoot';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    p.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(p); setTimeout(() => p.remove(), 7000);
+  }
+}
+function kiesStem(){
+  const stemmen = speechSynthesis.getVoices().filter(v => /^nl/i.test(v.lang));
+  const voorkeur = [/Maarten/i, /Xander/i, /Frank/i, /Google/i, /.*/];
+  for (const re of voorkeur) {
+    const v = stemmen.find(v => /nl.NL/i.test(v.lang) && re.test(v.name)) || stemmen.find(v => re.test(v.name));
+    if (v) return v;
+  }
+  return null;
+}
+if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+let leestVoor = false;
+function stopLezen(knop){
+  leestVoor = false; generatie++; clearInterval(waakhond); speechSynthesis.cancel();
+  document.querySelectorAll('.regel.leest').forEach(e => e.classList.remove('leest'));
+  if (knop) knop.textContent = '🔊 Laat de Sint voorlezen';
+  const tip = document.getElementById('geluidtip'); if (tip) tip.style.display = 'none';
+}
+function uitspraak(t){ return t.replace(/’t\b/g, 'het').replace(/\bTOP\b/g, 'Top').replace(/\bCees\b/g, 'Kees').replace(/\bLeidsch\b/g, 'Leids').replace(/[“”"]/g, ''); }
+let waakhond = null, generatie = 0;
+function voorlezen(g, knop){
+  if (leestVoor) { stopLezen(knop); return; }
+  const rij = [];
+  const kop = g.querySelector('h2'); if (kop) rij.push({ el: null, t: kop.textContent + '.' });
+  g.querySelectorAll('.strofe').forEach(st => st.querySelectorAll('.regel').forEach(r => rij.push({ el: r, t: r.textContent })));
+  const ond = g.querySelector('.ondertekening'); if (ond) rij.push({ el: ond, t: ond.textContent });
+  // Alles in één keer in de wachtrij, binnen de tik zelf: iOS Safari speelt
+  // spraak die later (via een timer) start soms niet af.
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  speechSynthesis.resume();
+  leestVoor = true; knop.textContent = '⏹ Stop met voorlezen';
+  const tip = document.getElementById('geluidtip'); if (tip) tip.style.display = 'block';
+  const stem = kiesStem();
+  let bezigMet = -1, volgende = 0, laatst = Date.now(), herkansing = -1;
+  const wachtrij = vanaf => {
+    const gen = ++generatie;
+    window.__uitingen = rij.slice(vanaf).map((item, j) => {
+      const i = vanaf + j;
+      const u = new SpeechSynthesisUtterance(uitspraak(item.t));
+      u.lang = stem ? stem.lang : 'nl-NL'; if (stem) u.voice = stem;
+      u.rate = 0.9; u.pitch = 0.8;
+      u.onstart = () => {
+        if (!leestVoor || gen !== generatie) return;
+        bezigMet = i; laatst = Date.now();
+        document.querySelectorAll('.regel.leest').forEach(e => e.classList.remove('leest'));
+        if (item.el) { item.el.classList.add('leest'); item.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      };
+      u.onend = () => {
+        if (!leestVoor || gen !== generatie) return;
+        bezigMet = -1; volgende = i + 1; laatst = Date.now();
+        if (i === rij.length - 1) stopLezen(knop);
+      };
+      return u;
+    });
+    window.__uitingen.forEach(u => speechSynthesis.speak(u));
+  };
+  wachtrij(0);
+  // Waakhond: Chrome op de Mac blijft soms hangen op een regel (het einde
+  // komt nooit). Duurt een regel veel te lang, ga dan door met de volgende.
+  clearInterval(waakhond);
+  waakhond = setInterval(() => {
+    if (!leestVoor) { clearInterval(waakhond); return; }
+    const huidig = bezigMet >= 0 ? bezigMet : volgende;
+    const tekst = rij[huidig] ? rij[huidig].t : '';
+    const grens = 2000 + tekst.length * 70;
+    if (Date.now() - laatst > grens) {
+      // Was de regel al begonnen, ga dan door met de volgende. Was hij nog niet
+      // begonnen, probeer hem dan één keer opnieuw voordat hij wordt overgeslagen.
+      let verder;
+      if (bezigMet >= 0) verder = bezigMet + 1;
+      else if (herkansing !== volgende) { verder = volgende; herkansing = volgende; }
+      else verder = volgende + 1;
+      generatie++; speechSynthesis.cancel(); laatst = Date.now();
+      if (verder >= rij.length) { stopLezen(knop); return; }
+      bezigMet = -1; volgende = verder;
+      setTimeout(() => { if (leestVoor) wachtrij(verder); }, 150);
+    }
+  }, 1000);
+}
+addEventListener('pagehide', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+function schud(el){ el.classList.remove('schud'); void el.offsetWidth; el.classList.add('schud'); }
+(async () => { try { const w = localStorage.getItem(OPSLAG); if (w) await probeer(w); } catch(e){} })();
+
+
+const SLEUTEL = ["S","A","S","S","E","M"];
+const sleutelEl = document.getElementById('sleutel'), stenenEl = document.getElementById('stenen'), meldingEl = document.getElementById('melding');
+const AANTAL = 30;
+const vossen = new Set();
+while (vossen.size < SLEUTEL.length) vossen.add(Math.floor(Math.random() * AANTAL));
+let gevondenVossen = 0, tikken = 0;
+function tekenSleutel(){
+  sleutelEl.innerHTML = '';
+  SLEUTEL.forEach((l, i) => { const s = document.createElement('span'); if (i < gevondenVossen) { s.className = 'vol'; s.textContent = l; } sleutelEl.appendChild(s); });
+}
+for (let k = 0; k < AANTAL; k++) {
+  const b = document.createElement('button'); b.className = 'steen'; b.setAttribute('aria-label', 'Steen ' + (k + 1));
+  b.onclick = () => kijkOnder(b, k); stenenEl.appendChild(b);
+}
+function kijkOnder(b, k){
+  if (b.disabled || gevondenVossen >= SLEUTEL.length) return;
+  b.disabled = true; tikken++;
+  if (vossen.has(k)) {
+    b.classList.add('vos'); b.textContent = '🦊'; b.setAttribute('aria-label', 'Vos');
+    gevondenVossen++; tekenSleutel();
+    if (gevondenVossen === SLEUTEL.length) { meldingEl.textContent = 'Alle zes de vossen gevonden! Het slot gaat open…'; setTimeout(() => probeer(SLEUTEL.join('')), 1200); }
+    else meldingEl.textContent = 'Een vos! Je krijgt de letter ' + SLEUTEL[gevondenVossen - 1] + '.';
+  } else {
+    b.classList.add('leeg'); b.setAttribute('aria-label', 'Leeg');
+    meldingEl.textContent = 'Geen vos… nog ' + (SLEUTEL.length - gevondenVossen) + ' te gaan.';
+  }
+}
+tekenSleutel();
+
+</script>
+</body>
+</html>
