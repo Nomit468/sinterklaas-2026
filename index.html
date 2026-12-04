@@ -28,11 +28,14 @@ header p{margin:0;opacity:.85;font-style:italic}
 #gedicht{display:none}
 #gedicht h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,6.5vw,34px);color:var(--rood);text-align:center;margin:0 0 18px}
 .strofe{margin:0 0 18px}
-.regel{display:block;padding-left:1.1em;text-indent:-1.1em;font-size:clamp(17px,4.3vw,19px);line-height:1.6;opacity:0;transform:translateY(6px);animation:in .6s ease forwards}
+.regel{display:block;padding-left:1.1em;text-indent:-1.1em;font-size:clamp(14px,3.6vw,19px);line-height:1.6;opacity:0;transform:translateY(6px);animation:in .6s ease forwards}
 .ondertekening{text-align:right;font-style:italic;margin:6px 0 0;color:var(--rood)}
 @keyframes in{to{opacity:1;transform:none}}
 .groter .regel{font-size:clamp(21px,5.4vw,24px)}
 .voorlees{display:flex;justify-content:center;margin-top:10px}
+.draaitip{display:none;font-size:13px;font-style:italic;text-align:center;color:#7a5a3a;margin:-8px 0 16px}
+@media (max-width:520px){body{padding-left:8px;padding-right:8px}.kaart{padding-left:14px;padding-right:14px}}
+@media (max-width:520px) and (orientation:portrait){.draaitip{display:block}}
 .pepernoot{position:fixed;top:-20px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c98a4b,#8a5426);pointer-events:none;animation:val linear forwards;z-index:5}
 @keyframes val{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.regel{animation:none;opacity:1;transform:none}.pepernoot{display:none}}
