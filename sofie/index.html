@@ -64,7 +64,7 @@ header p{margin:0;opacity:.85;font-style:italic}
 <header><svg class="mijter" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C20 14 14 26 14 40v18h36V40C50 26 44 14 32 4z" fill="#c62828" stroke="#e0b25a" stroke-width="3"/><path d="M32 17v26M23 27h18" stroke="#e0b25a" stroke-width="4" stroke-linecap="round"/><rect x="14" y="50" width="36" height="8" fill="#e0b25a"/></svg><h1>Een gedicht voor Sofie</h1><p>van Sinterklaas en Piet · pakjesavond 2026</p></header>
 <section class="kaart">
 <div id="puzzel">
-<p class="intro">Lieve Sofie, Piet heeft je gedicht op slot gezet. De sleutel verdien je met <strong>korfbal</strong>: tik op <strong>Schiet!</strong> als de korf precies boven de bal hangt. Elke treffer geeft een letter van de sleutel.</p>
+<p class="intro">Lieve Sofie, Piet heeft je gedicht op slot gezet. De sleutel verdien je met <strong>korfbal</strong>: tik op <strong>Schiet!</strong> als de korf precies boven de bal hangt. Elke treffer geeft een letter van de sleutel, maar <strong>elke misser kost er een</strong>. Piet zegt: dit wordt niet makkelijk!</p>
 <div class="sleutel" id="sleutel"></div>
 <div class="veld" id="veld"><div class="paal" id="paal"><div class="korf"></div></div><div class="bal" id="bal">🏐</div></div>
 <div class="rij"><button class="knop" id="schiet">Schiet!</button></div>
@@ -73,7 +73,7 @@ header p{margin:0;opacity:.85;font-style:italic}
 </section>
 </main>
 <script>
-const SLOT = {"salt":"FHK9fd+l8PidHoND+7my7A==","iv":"XIovS9ilHv6EoOte","ct":"NxUOa1A9Jl1hKyDiMfzsRE9vIAVPlGPPOZ8XHtX5n3zq/9l6w5jXQoPs4SFoP5s1jdT0DAuvn7FeYeKC5qQByCMoIQURQdCT3fNElZ/NqrF8LKujE5zZkomnpdkbA37rCRn2xa4fIaq8fryp0AJRCu0HKlOEygA83MAsSORUeGbqv15Vx96WHq0GYUDCcQc8SC6oa220b+tSv3mKuAzRY87GqlCYUFslUGtXC2M7T/X+rSdCFH/sGZD7Ge231emKUrBn/kgkbgbS8trFmDLoWiljTsUTdsdbTA04k/h2/IMkFYb1rqCLYsGu692Hz34igpPCfQrRg8hcGMqDvjWwSWqF1gpaK4H0GmRUzP2UvLnymBIqK8M0veu5QkE0htMPOywryngUPs9Xq7SlgmpO6Do78q6XK0QhSoU2VXTfFErk4pM+ntMMhQ7/xy/hg3/U8EipdKxIJ2EFmzqSi59STUvcri1VQaiimXkXVXF0la66zZX4cGnoE7Wh2ctm0rPVIBUGxRGGUMHCpiZZSiWnfKz0u/qk5cqYYuMIeTr5XLYD+N2uP5DyqupFkXlxMdB+n/jh0VOd1LsH9Mdvi94J2raXuM5cYKzzZ11wisMRXos/XBAtCl2pjPn6F3eVeaLd2pk9pPK0gW5DWsc4IqnGe3+gCS2inQbQSVDA+uK0S4SzngktoQyf2xxTiLvSOuEwwkSfojWBsmmg+u4xyRFfHIW3uJcEfaoxLv27eCALCx4sXxMKIOZP1uJtlpZBkGoqvNnCk6pKQqil6gbIg61ZZM8xv/P3TqGWfVbDD7R9KJdWdG0VmOI5Nv0JhRNq+GpmYJff5rI2KWu4worLnXRTTkjO8QdnQ0AZDgGMHtJmBWjjpYsif4dZGRrmxzGQZLek2rliYyLCHWfKKNv7WhuMjsWvgVzty/4I7hu1fNQT8Ktyc+T/nBgqDOFQOpOfYSfNnCj7qXAHcZGtOH1LXljnOlDpJq2FbHmM7OIXdY09poY+x2kTrfVJHULp5zXRRLJZgFO3tMKGOaU/2L7zK1zb/H6SRXZd8RDr554ZVOu41xNIKB/XNxnwVvjH+JMvKjxFwPV9TPR5NQXPH6ECvjOewRq5D4z9Pch/3HcGCT0DROaER4KZ3uULgFvhLwHgmdD5HJD77faxHdUv3gWRW7KeBRE6mVqC0TLKQeaEcpPInp4OQ33eHGbOmEw2uU3AycbQNkmbGbA3pkt+qI5ZidPY3zAJk5Gluc6nX5m038wzen+cJgGvrWzbovMSrY87DuxF26q8r7AgxTiX6r25VDyttgozSgV4Phwo2MvENjBKyF8IQls8sjRUDAdnwfWW7e+cqJrvnkLAjRvxrfSJpRZhmuvsvL6hkNwiCeTpJJ58UqvCB9lGGmOKJ9FKUp5GeIgHsgF9IL1S0wJZIqdXhh24Y6KzbIf0fLGHfTQAerMZnObbMfWgCDdmFkHG7Bs5345wdxcMzUJw4T1Iww6qczYY6Y4606KrZB8ucnO6BP3epEKZGlawZ7FBYIwSgzLhHy4fNnd8X0/TV2vFUuXMk/yJlymPwHnHeCpfiUZFapf6t5zlyRVkJYbHg29y6bjvQaupE5VjKbdb3fd417s1jbi/3nJqZI3FerQmhJWzar02g3qaip2L1kUJifLv8G2uu+V9XMcib+AQbN0ylPGr36a+a5U4QK4tARZhWid9T3m98HfRWGuntPGn1/BLfLzOFEB6KYzS0UpgbEeBesfx3yASgpqgRDCi/Y8E1kaEnmkcmyHmMyPTqrGt24ZqfwTJz5RhhG57RvgxTQ5gI2m2Z3qKZqIb39555HyVzfEB7AlKiGJ1hJvWOln/mrCMjXqs4hbWMnSO+0n0l3QhisGGxupsHJr8hULHBIF7QITINytutQg54a2ct+8SBL7gH7aCyrz78v436qsTrOk6BiJNWUDbc3PjRFrLXn2HEUo1nYbdV+8xMyfy5VWeynCi/NnQp5XYmiPh7gB9DoN+/kgfT9XM2WXDwxelv7y8iFGE+gJFYMkyhWuKlrA+EcoZ30aA2pqs4V8xO9iGlWY0uwF/56ZZgFlGTWNMQe8OkBHKXGdebLoHhGVekrPSePysywjSrgMobjIhQepbQKW8V3w55J81IVBFI5x7DJUibgmtQS0Z8LbWLp6UVG6fUF5nuYMlfgbbOdBSs0w880esHMGp0VrR0ZcXEbm6nXddQT37dJ+Bq18yL9lrflZhf7IBS1aViJTHTCW5pfQAWn6n4PTR9X6AeBOtDu1CWT/V6BeYEPR24Z4ANlGsVBk3n/MkmNK+vBSAl5z0mfHAvaVh2KBRoK23ltV/VMFX1MqSdU7ANXfve7OiTO3ftQA7SuVKevfopMgs3FFAlHcaEhw5IWE4MRoFhKEZIEhpjO2+Iod+5ttRgXBj/dxuBbtEZsYdPOPwQt5grt6vnqNuHRmKaPPzFaVuRGpEPYCQSgtWyzSBulgPdjmr/IY6uRkHxL23YC1LT+/XXCZ+uKuQgONzbfvA68Os3ifvxE2EChRIOwzBwayDwU5TXDjl07U/SFRJmw+r/lWa+G6f6Y3w9WwRDJPGhB4dY83AolGCnvZCMPwhoO3yUgqQWqdLIq6g6g2DUZFEgsoB1TayX2FmyhzQ46Axu2pokyDY18W4xEVdWM8g/Sj1UoMtr9NAkRzLKc2jJhk/BzUV4uDaA7fPzwLFmuAJsOx0RhaC0doQriI1jOJ6xo5nzJmhNjRotPe+MdnY2WZniNTBTkbTPQ6X395TnoodTVPP1T2XJo8f6wubbKv0abGeh+WdFFlbkKqPcWvpDKUrgfuA1Pb75DEybYyywLbbChAlgd0W4UWVgOo/sgTIiX1muw6KvWeB2jA/QyWCQkiY8A+fRoWGAfgUk9QebqYe82eFClFWe3EpHlEPKNnJehElVM/c1uTN8nZFWkKy6nTTA+IWXi1Szko6ew7di0KZics+f0+SIfVS9Zq2tG7cWXgXeyjgLZploQ5qlzOpGHcbsrNwBkEQARCcV+bTMQLC6r/pVREQJjdUP+KDtjGZuimIeWKUB6dGLP9EvgsVB6rnoc2W54J2gDWEyOq44KSgKaXjt+RIb2xzWwIAOC+sheOAE4Go4KFcPFTK0G6JnREHlUmDtWftcllgT7y0z1CozKEKAJ0cazWW/e3O1825FPqKjwVbWFnCEzI7EZ+UDGzEs2vMGlRwGIBD2k8LEvbDyRGHwnASEv0JBNWzflbcPhCcyXHCt4hjjvI6uebjXKdxu7UnqUY8r7uGwXBCZVe0h6wROIGoK89YbCS8/wITCnrBQGw2twzhzF7C","iter":150000};
+const SLOT = {"salt":"MIWbvQj+6pDpKK5Ep3/tuA==","iv":"oyaYOlBuzNQghsEI","ct":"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","iter":150000};
 const OPSLAG = "sint2026-sofie";
 
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -201,13 +201,21 @@ function schud(el){ el.classList.remove('schud'); void el.offsetWidth; el.classL
 
 const SLEUTEL = ["O","Z","O","S","N","E","L"];
 const sleutelEl = document.getElementById('sleutel'), veldEl = document.getElementById('veld'), paalEl = document.getElementById('paal'), balEl = document.getElementById('bal'), schietKnop = document.getElementById('schiet'), meldingEl = document.getElementById('melding');
-let treffers = 0, missers = 0, opRij = 0, schiet_bezig = false, fase = Math.random() * 6, snelheid = 1.8, korfX = 0, vorigeT = null;
+// Moeilijk: snelle korf die ook nog van tempo wisselt, klein raakvenster,
+// en elke misser kost een letter. Vangnet: na 5 missers op rij iets trager,
+// en na 30 missers kost missen geen letters meer (getest met een simulatie).
+let treffers = 0, missers = 0, opRij = 0, schiet_bezig = false, fase = Math.random() * 6, golf = Math.random() * 6, snelheid = 2.3, korfX = 0, vorigeT = null;
+const VENSTER = 22, MAX = 3.0, MIN = 1.2, GENADE = 30;
 function tekenSleutel(){
   sleutelEl.innerHTML = '';
   SLEUTEL.forEach((l, i) => { const s = document.createElement('span'); if (i < treffers) { s.className = 'vol'; s.textContent = l; } sleutelEl.appendChild(s); });
 }
 function beweeg(t){
-  if (vorigeT !== null && !schiet_bezig) fase += (t - vorigeT) / 1000 * snelheid;
+  if (vorigeT !== null && !schiet_bezig) {
+    const dt = (t - vorigeT) / 1000;
+    golf += dt * 0.9;
+    fase += dt * snelheid * (1 + 0.3 * Math.sin(golf));
+  }
   vorigeT = t;
   const w = veldEl.clientWidth, marge = 34;
   korfX = marge + (Math.sin(fase) + 1) / 2 * (w - 2 * marge);
@@ -217,17 +225,19 @@ function beweeg(t){
 function schiet(){
   if (schiet_bezig || treffers >= SLEUTEL.length) return;
   schiet_bezig = true; balEl.classList.add('weg');
-  const midden = veldEl.clientWidth / 2, raak = Math.abs(korfX - midden) <= 32;
+  const midden = veldEl.clientWidth / 2, raak = Math.abs(korfX - midden) <= VENSTER;
   setTimeout(() => {
     if (raak) {
       treffers++; opRij = 0; tekenSleutel();
       if (treffers === SLEUTEL.length) { meldingEl.textContent = 'Zeven keer raak! Het slot gaat open…'; setTimeout(() => probeer(SLEUTEL.join('')), 1200); }
-      else { meldingEl.textContent = 'Raak! Je krijgt de letter ' + SLEUTEL[treffers - 1] + '.'; snelheid = Math.min(snelheid + 0.1, 2.6); }
+      else { meldingEl.textContent = 'Raak! Je krijgt de letter ' + SLEUTEL[treffers - 1] + '. De korf gaat nu sneller…'; snelheid = Math.min(snelheid + 0.12, MAX); }
     } else {
       missers++; opRij++;
+      const kwijt = treffers > 0 && missers <= GENADE;
+      if (kwijt) { treffers--; tekenSleutel(); }
       let trager = false;
-      if (opRij >= 3 && snelheid > 1.0) { snelheid = Math.max(snelheid - 0.4, 1.0); opRij = 0; trager = true; }
-      meldingEl.textContent = trager ? 'Mis… de korf gaat nu wat langzamer.' : 'Mis! Wacht tot de korf precies boven de bal hangt.';
+      if (opRij >= 5 && snelheid > MIN) { snelheid = Math.max(snelheid - 0.3, MIN); opRij = 0; trager = true; }
+      meldingEl.textContent = (kwijt ? 'Mis! Je bent een letter kwijt.' : 'Mis!') + (trager ? ' De korf wordt een beetje moe…' : '') + (missers === GENADE + 1 ? ' Piet heeft medelijden: missen kost vanaf nu geen letters meer.' : '');
     }
     setTimeout(() => { balEl.classList.remove('weg'); schiet_bezig = false; }, 350);
   }, 350);
